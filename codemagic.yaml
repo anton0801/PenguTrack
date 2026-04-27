@@ -11,7 +11,7 @@ workflows:
         bundle_identifier: com.trackersff.PenguTrack
       vars:
         APP_STORE_CONNECT_KEY: pengu_track
-        APP_STORE_APPLE_ID: 6764061099
+        APP_STORE_APPLE_ID: 6764069065
         BUNDLE_ID: "com.trackersff.PenguTrack"
         XCODE_PROJECT: "PenguTrack.xcodeproj"
         XCODE_SCHEME: "PenguTrack"
