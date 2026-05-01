@@ -8,11 +8,41 @@
 
 /* Begin PBXBuildFile section */
 		8FADF2FA2F9F93E40096076D /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8FADF2F92F9F93E10096076D /* codemagic.yaml */; };
+		8FEC45BB2FA4CAB9006C0848 /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8FEC45BA2FA4CAB9006C0848 /* AppsFlyerLib */; };
+		8FEC45BE2FA4CAF5006C0848 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8FEC45BD2FA4CAF5006C0848 /* FirebaseCore */; };
+		8FEC45C02FA4CAF5006C0848 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8FEC45BF2FA4CAF5006C0848 /* FirebaseMessaging */; };
+		8FEC45EA2FA4F4C5006C0848 /* NotificationExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8FEC45E32FA4F4C5006C0848 /* NotificationExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8FEC45F22FA4F4D1006C0848 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8FEC45F12FA4F4D1006C0848 /* FirebaseMessaging */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8FEC45E82FA4F4C5006C0848 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F567AB22F9D236B00E0B023 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8FEC45E22FA4F4C5006C0848;
+			remoteInfo = NotificationExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8FEC45EF2FA4F4C5006C0848 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8FEC45EA2FA4F4C5006C0848 /* NotificationExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		8F567ABA2F9D236B00E0B023 /* PenguTrack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PenguTrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FADF2F92F9F93E10096076D /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
+		8FEC45E32FA4F4C5006C0848 /* NotificationExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -22,6 +52,13 @@
 				Info.plist,
 			);
 			target = 8F567AB92F9D236B00E0B023 /* PenguTrack */;
+		};
+		8FEC45EE2FA4F4C5006C0848 /* Exceptions for "NotificationExtension" folder in "NotificationExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8FEC45E22FA4F4C5006C0848 /* NotificationExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -34,6 +71,14 @@
 			path = PenguTrack;
 			sourceTree = "<group>";
 		};
+		8FEC45E42FA4F4C5006C0848 /* NotificationExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8FEC45EE2FA4F4C5006C0848 /* Exceptions for "NotificationExtension" folder in "NotificationExtension" target */,
+			);
+			path = NotificationExtension;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +86,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8FEC45C02FA4CAF5006C0848 /* FirebaseMessaging in Frameworks */,
+				8FEC45BE2FA4CAF5006C0848 /* FirebaseCore in Frameworks */,
+				8FEC45BB2FA4CAB9006C0848 /* AppsFlyerLib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8FEC45E02FA4F4C5006C0848 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FEC45F22FA4F4D1006C0848 /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +108,8 @@
 			children = (
 				8FADF2F92F9F93E10096076D /* codemagic.yaml */,
 				8F567ABC2F9D236B00E0B023 /* PenguTrack */,
+				8FEC45E42FA4F4C5006C0848 /* NotificationExtension */,
+				8FEC45F02FA4F4D1006C0848 /* Frameworks */,
 				8F567ABB2F9D236B00E0B023 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,8 +118,16 @@
 			isa = PBXGroup;
 			children = (
 				8F567ABA2F9D236B00E0B023 /* PenguTrack.app */,
+				8FEC45E32FA4F4C5006C0848 /* NotificationExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8FEC45F02FA4F4D1006C0848 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,20 +140,48 @@
 				8F567AB62F9D236B00E0B023 /* Sources */,
 				8F567AB72F9D236B00E0B023 /* Frameworks */,
 				8F567AB82F9D236B00E0B023 /* Resources */,
+				8FEC45EF2FA4F4C5006C0848 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8FEC45E92FA4F4C5006C0848 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8F567ABC2F9D236B00E0B023 /* PenguTrack */,
 			);
 			name = PenguTrack;
 			packageProductDependencies = (
+				8FEC45BA2FA4CAB9006C0848 /* AppsFlyerLib */,
+				8FEC45BD2FA4CAF5006C0848 /* FirebaseCore */,
+				8FEC45BF2FA4CAF5006C0848 /* FirebaseMessaging */,
 			);
 			productName = PenguTrack;
 			productReference = 8F567ABA2F9D236B00E0B023 /* PenguTrack.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8FEC45E22FA4F4C5006C0848 /* NotificationExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8FEC45EB2FA4F4C5006C0848 /* Build configuration list for PBXNativeTarget "NotificationExtension" */;
+			buildPhases = (
+				8FEC45DF2FA4F4C5006C0848 /* Sources */,
+				8FEC45E02FA4F4C5006C0848 /* Frameworks */,
+				8FEC45E12FA4F4C5006C0848 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8FEC45E42FA4F4C5006C0848 /* NotificationExtension */,
+			);
+			name = NotificationExtension;
+			packageProductDependencies = (
+				8FEC45F12FA4F4D1006C0848 /* FirebaseMessaging */,
+			);
+			productName = NotificationExtension;
+			productReference = 8FEC45E32FA4F4C5006C0848 /* NotificationExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -103,6 +197,9 @@
 						CreatedOnToolsVersion = 16.4;
 						LastSwiftMigration = 1640;
 					};
+					8FEC45E22FA4F4C5006C0848 = {
+						CreatedOnToolsVersion = 16.4;
+					};
 				};
 			};
 			buildConfigurationList = 8F567AB52F9D236B00E0B023 /* Build configuration list for PBXProject "PenguTrack" */;
@@ -114,12 +211,17 @@
 			);
 			mainGroup = 8F567AB12F9D236B00E0B023;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8FEC45B92FA4CAB9006C0848 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+				8FEC45BC2FA4CAF5006C0848 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8F567ABB2F9D236B00E0B023 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8F567AB92F9D236B00E0B023 /* PenguTrack */,
+				8FEC45E22FA4F4C5006C0848 /* NotificationExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -133,6 +235,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FEC45E12FA4F4C5006C0848 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -143,7 +252,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FEC45DF2FA4F4C5006C0848 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8FEC45E92FA4F4C5006C0848 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8FEC45E22FA4F4C5006C0848 /* NotificationExtension */;
+			targetProxy = 8FEC45E82FA4F4C5006C0848 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F567AC42F9D236D00E0B023 /* Debug */ = {
@@ -274,6 +398,7 @@
 				INFOPLIST_FILE = PenguTrack/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pengu Track";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow this feature.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Pengu Track may briefly utilize anonymous device cues to support tracking features, validate data consistency, and maintain smooth operation. These cues are handled in a privacy-conscious way, used only within the app environment, and are not stored for identification, combined across apps, or shared with external entities for marketing or advertising.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -317,6 +442,7 @@
 				INFOPLIST_FILE = PenguTrack/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pengu Track";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow this feature.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Pengu Track may briefly utilize anonymous device cues to support tracking features, validate data consistency, and maintain smooth operation. These cues are handled in a privacy-conscious way, used only within the app environment, and are not stored for identification, combined across apps, or shared with external entities for marketing or advertising.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -345,6 +471,67 @@
 			};
 			name = Release;
 		};
+		8FEC45EC2FA4F4C5006C0848 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trackersff.PenguTrack.NotificationExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8FEC45ED2FA4F4C5006C0848 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trackersff.PenguTrack.NotificationExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -366,7 +553,58 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8FEC45EB2FA4F4C5006C0848 /* Build configuration list for PBXNativeTarget "NotificationExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8FEC45EC2FA4F4C5006C0848 /* Debug */,
+				8FEC45ED2FA4F4C5006C0848 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8FEC45B92FA4CAB9006C0848 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+		8FEC45BC2FA4CAF5006C0848 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.12.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8FEC45BA2FA4CAB9006C0848 /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FEC45B92FA4CAB9006C0848 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8FEC45BD2FA4CAF5006C0848 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FEC45BC2FA4CAF5006C0848 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		8FEC45BF2FA4CAF5006C0848 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FEC45BC2FA4CAF5006C0848 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8FEC45F12FA4F4D1006C0848 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FEC45BC2FA4CAF5006C0848 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8F567AB22F9D236B00E0B023 /* Project object */;
 }

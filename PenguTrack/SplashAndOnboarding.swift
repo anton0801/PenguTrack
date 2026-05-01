@@ -1,91 +1,82 @@
-//
-//  SplashAndOnboarding.swift
-//  Pengu Track
-//
-
 import SwiftUI
 
-// MARK: - Splash
-
-struct SplashView: View {
-    @State private var ringScale: CGFloat = 0.6
-    @State private var ringOpacity: Double = 0
-    @State private var titleOffset: CGFloat = 20
-    @State private var titleOpacity: Double = 0
-    @State private var penguinAppear: Bool = false
-    @State private var sparkleAngle: Double = 0
-
-    var body: some View {
-        ZStack {
-            LinearGradient(colors: [IcyPalette.icy, IcyPalette.blue],
-                           startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
-
-            // Concentric expanding rings
-            ForEach(0..<3, id: \.self) { i in
-                Circle()
-                    .stroke(IcyPalette.pure.opacity(0.5), lineWidth: 1.5)
-                    .frame(width: 220 + CGFloat(i) * 80, height: 220 + CGFloat(i) * 80)
-                    .scaleEffect(ringScale)
-                    .opacity(ringOpacity)
-                    .animation(
-                        .easeOut(duration: 1.6).delay(Double(i) * 0.18),
-                        value: ringScale
-                    )
-            }
-
-            // Sparkles
-            ZStack {
-                ForEach(0..<6, id: \.self) { i in
-                    Image(systemName: "snowflake")
-                        .foregroundColor(IcyPalette.pure)
-                        .font(.system(size: 14, weight: .bold))
-                        .offset(y: -150)
-                        .rotationEffect(.degrees(Double(i) * 60 + sparkleAngle))
-                }
-            }
-            .opacity(penguinAppear ? 1 : 0)
-
-            VStack(spacing: 22) {
-                PenguinView(mood: .happy, stage: .junior, size: 180)
-                    .scaleEffect(penguinAppear ? 1 : 0.5)
-                    .opacity(penguinAppear ? 1 : 0)
-                    .animation(.spring(response: 0.7, dampingFraction: 0.65), value: penguinAppear)
-
-                VStack(spacing: 8) {
-                    Text("Pengu Track")
-                        .font(IcyFont.display(34, weight: .bold))
-                        .foregroundColor(IcyPalette.text)
-                    Text("Care for your penguin. Care for yourself.")
-                        .font(IcyFont.body(14, weight: .medium))
-                        .foregroundColor(IcyPalette.muted)
-                }
-                .offset(y: titleOffset)
-                .opacity(titleOpacity)
-            }
-        }
-        .onAppear {
-            withAnimation(.easeOut(duration: 1.4)) {
-                ringScale = 1.4
-                ringOpacity = 0.0
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                penguinAppear = true
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
-                withAnimation(.easeOut(duration: 0.6)) {
-                    titleOffset = 0
-                    titleOpacity = 1
-                }
-            }
-            withAnimation(.linear(duration: 6).repeatForever(autoreverses: false)) {
-                sparkleAngle = 360
-            }
-        }
-    }
-}
-
-// MARK: - Onboarding
+//struct SplashView: View {
+//    @State private var ringScale: CGFloat = 0.6
+//    @State private var ringOpacity: Double = 0
+//    @State private var titleOffset: CGFloat = 20
+//    @State private var titleOpacity: Double = 0
+//    @State private var penguinAppear: Bool = false
+//    @State private var sparkleAngle: Double = 0
+//
+//    var body: some View {
+//        ZStack {
+//            LinearGradient(colors: [IcyPalette.icy, IcyPalette.blue],
+//                           startPoint: .top, endPoint: .bottom)
+//                .ignoresSafeArea()
+//
+//            // Concentric expanding rings
+//            ForEach(0..<3, id: \.self) { i in
+//                Circle()
+//                    .stroke(IcyPalette.pure.opacity(0.5), lineWidth: 1.5)
+//                    .frame(width: 220 + CGFloat(i) * 80, height: 220 + CGFloat(i) * 80)
+//                    .scaleEffect(ringScale)
+//                    .opacity(ringOpacity)
+//                    .animation(
+//                        .easeOut(duration: 1.6).delay(Double(i) * 0.18),
+//                        value: ringScale
+//                    )
+//            }
+//
+//            // Sparkles
+//            ZStack {
+//                ForEach(0..<6, id: \.self) { i in
+//                    Image(systemName: "snowflake")
+//                        .foregroundColor(IcyPalette.pure)
+//                        .font(.system(size: 14, weight: .bold))
+//                        .offset(y: -150)
+//                        .rotationEffect(.degrees(Double(i) * 60 + sparkleAngle))
+//                }
+//            }
+//            .opacity(penguinAppear ? 1 : 0)
+//
+//            VStack(spacing: 22) {
+//                PenguinView(mood: .happy, stage: .junior, size: 180)
+//                    .scaleEffect(penguinAppear ? 1 : 0.5)
+//                    .opacity(penguinAppear ? 1 : 0)
+//                    .animation(.spring(response: 0.7, dampingFraction: 0.65), value: penguinAppear)
+//
+//                VStack(spacing: 8) {
+//                    Text("Pengu Track")
+//                        .font(IcyFont.display(34, weight: .bold))
+//                        .foregroundColor(IcyPalette.text)
+//                    Text("Care for your penguin. Care for yourself.")
+//                        .font(IcyFont.body(14, weight: .medium))
+//                        .foregroundColor(IcyPalette.muted)
+//                }
+//                .offset(y: titleOffset)
+//                .opacity(titleOpacity)
+//            }
+//        }
+//        .onAppear {
+//            withAnimation(.easeOut(duration: 1.4)) {
+//                ringScale = 1.4
+//                ringOpacity = 0.0
+//            }
+//            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+//                penguinAppear = true
+//            }
+//            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+//                withAnimation(.easeOut(duration: 0.6)) {
+//                    titleOffset = 0
+//                    titleOpacity = 1
+//                }
+//            }
+//            withAnimation(.linear(duration: 6).repeatForever(autoreverses: false)) {
+//                sparkleAngle = 360
+//            }
+//        }
+//    }
+//}
 
 struct OnboardingPage: Identifiable {
     let id = UUID()

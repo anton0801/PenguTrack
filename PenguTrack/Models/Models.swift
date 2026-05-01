@@ -1,8 +1,3 @@
-//
-//  Models.swift
-//  Pengu Track
-//
-
 import SwiftUI
 
 // MARK: - Penguin State
